@@ -27,7 +27,7 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="DL_DIR SSTATE_DIR SOURCES_DIR"
 
 export TEMPLATECONF="$(find "${SOURCES_DIR}" -type f -name "local.conf.sample" -printf "%h\n" | grep -w "${DISTRO}")"
 if [[ -z "${TEMPLATECONF}" ]]; then
-	echo "[x] Couldn't find '${DISTRO}'"
+	echo "[x] Couldn't find DISTRO '${DISTRO}'"
 	exit 1
 fi
 
