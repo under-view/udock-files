@@ -26,6 +26,10 @@ export BB_NUMBER_THREADS=$((core_count / 2))
 export BB_ENV_PASSTHROUGH_ADDITIONS="DL_DIR SSTATE_DIR SOURCES_DIR"
 
 export TEMPLATECONF="$(find "${SOURCES_DIR}" -type f -name "local.conf.sample" -printf "%h\n" | grep -w "${DISTRO}")"
+if [[ -z "${TEMPLATECONF}" ]]; then
+	echo "[x] Couldn't find '${DISTRO}'"
+	exit 1
+fi
 
 mkdir -p "${BUILD_DIR}"
 source "$(find "${SOURCES_DIR}" -type f -name "oe-init-build-env")" "${BUILD_DIR}"
